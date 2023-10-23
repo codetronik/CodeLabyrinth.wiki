@@ -1,3 +1,6 @@
+Download the same version as clang of your Xcode. Check your version [here](https://en.wikipedia.org/wiki/Xcode)
+
+Xcode 15.0.1 uses clang-1500.0.40.1 and is included in swift-5.9 branch.
 ```
 git clone -b swift-5.9-RELEASE --depth 1 --single-branch https://github.com/apple/swift
 git clone -b swift-5.9-RELEASE --depth 1 --single-branch https://github.com/apple/swift-syntax
