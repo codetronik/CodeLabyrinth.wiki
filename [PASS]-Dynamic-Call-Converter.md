@@ -1,3 +1,5 @@
+Convert function calls to dynamic calls.
+
 ```
 // Original
 printf("1");
