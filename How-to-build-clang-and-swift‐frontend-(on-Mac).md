@@ -14,5 +14,9 @@ git clone --depth 1 --single-branch https://github.com/ninja-build/ninja
 git clone --depth 1 --single-branch https://github.com/jpsim/Yams
 git clone -b swift-5.9-RELEASE --depth 1 --single-branch https://github.com/apple/swift-cmark
 mv swift-cmark cmark
+git clone -b swift-5.9-RELEASE --depth 1 --single-branch https://github.com/apple/swift-package-manager
+mv swift-package-manager swiftpm
+git clone --depth 1 --single-branch https://github.com/apple/swift-collections
+
 ./swift/utils/build-toolchain my-llvm
 ```
