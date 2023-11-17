@@ -7,7 +7,6 @@ brew install cmake ninja
 arch -arm64 brew install sccache
 git clone https://github.com/apple/swift.git swift
 cd swift
-utils/update-checkout --clone
-utils/update-checkout --tag swift-5.9-RELEASE
+utils/update-checkout --tag swift-5.9-RELEASE --clone
 utils/build-toolchain MyToolchain
 ```
