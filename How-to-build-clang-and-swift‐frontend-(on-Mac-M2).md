@@ -11,4 +11,12 @@ rm -rf swift-certificates
 git clone -b 0.4.1 --depth 1 --single-branch https://github.com/apple/swift-certificates.git
 swift/utils/build-toolchain MyToolchain
 ```
+If the build is successful, copy Toolchain.
+```
+sudo cp -r /[YOURS]/swift/swift-nightly-symroot/macosx-arm64/Library/Developer/Toolchains/swift-LOCAL-2023-xx-yy-a.xctoolchain /Library/Developer/Toolchains/
+sudo cp -r /[YOURS]/swift/swift-nightly-install/Library/Developer/Toolchains/swift-LOCAL-2023-xx-yy-a.xctoolchain /Library/Developer/Toolchains/
+sudo cp 'xcode-select -p'/Toolchains/XcodeDefault.xctoolchain/usr/lib/clang/*/lib/darwin/libclang_rt.*.a /Library/Developer/Toolchains/swift-LOCAL-2023-xx-yy-a.xctoolchain/usr/lib/clang/13.0.0/lib/darwin
+```
+
+This build method can only be built to the simulator target.
 
