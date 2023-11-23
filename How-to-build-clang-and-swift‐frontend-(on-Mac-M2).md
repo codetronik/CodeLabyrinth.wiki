@@ -11,8 +11,9 @@ Open the file swift/utils/build-presets.ini and delete the string below.<p>
 Then, do the command below.
 
 ```
-cd swift
-utils/update-checkout --tag swift-5.9-RELEASE --clone
-utils/build-toolchain MyToolchain
+swift/utils/update-checkout --tag swift-5.9-RELEASE --clone
+rm -rf swift-certificates
+git clone -b 0.4.1 --depth 1 --single-branch https://github.com/apple/swift-certificates.git
+swift/utils/build-toolchain MyToolchain
 ```
 
