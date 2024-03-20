@@ -1,5 +1,5 @@
-Download the same version as clang of your Xcode. Check your version [here](https://en.wikipedia.org/wiki/Xcode)<P>
-Xcode 15.3 uses clang-1500.3.9.4 and is included in swift-5.10 branch.
+Check out the swift version that your Xcode uses [here](https://en.wikipedia.org/wiki/Xcode)<P>
+Then, clone the same version. For example, Xcode 15.3 uses swift-5.10
 > The rosetta should not be turned on when running the terminal.
 
 ```
