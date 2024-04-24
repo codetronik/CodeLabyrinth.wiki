@@ -39,6 +39,6 @@ unset(_IMPORT_CHECK_TARGETS)
 ### Compile Pass Plugin
 ```sh
 $ git clone https://github.com/codetronik/CodeLabyrinth
-$ cd CodeLabyrinth
+$ cd CodeLabyrinth/src
 $ cmake -B Release -DLLVM_DIR=/YOUR_CLANG_AOSP_PATH/lib64/cmake -DCOMPILER=/YOUR_CLANG_AOSP_PATH/bin/clang
 ```
