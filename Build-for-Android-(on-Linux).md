@@ -1,44 +1,31 @@
+
 ## Build for Android (on Linux)
-Downloading a prebuilt clang from AOSP makes it easy to compile a pass without having to compile llvm.<br>
-I haven't applied to jni yet.
-
-### Download AOSP Clang
-1. Open ```/NDKPATH/toolchains/llvm/prebuilt/linux-x86_64/AndroidVersion.txt``` and check your Clang revision ```rXXXXXXXX```
-2. Open the URL ```https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+refs``` then find and click the link ```ndk-rXX-release```
-3. find and click your revision. then download and unzip tgz
-```sh
-// This is an example of using ndk-r25c.
-$ wget https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/ndk-r25-release/clang-r450784d1.tar.gz
-$ mkdir clang_aosp
-$ tar xvzf clang-r450784d1.tar.gz -C clang_aosp
+1. Download r26-rc1
 ```
-
-### Fix AOSP Clang's cmake
-Open ```/YOUR_CLANG_AOSP_PATH/lib64/cmake/llvm/LLVMExports.cmake``` then Find the code below and delete it. 
+$ wget https://dl.google.com/android/repository/android-ndk-r26-rc1-linux.zip
+$ unzip android-ndk-r26-rc1-linux.zip
 ```
-# Loop over all imported files and verify that they actually exist
-foreach(target ${_IMPORT_CHECK_TARGETS} )
-  foreach(file ${_IMPORT_CHECK_FILES_FOR_${target}} )
-    if(NOT EXISTS "${file}" )
-      message(FATAL_ERROR "The imported target \"${target}\" references the file
-   \"${file}\"
-but this file does not exist.  Possible reasons include:
-* The file was deleted, renamed, or moved to another location.
-* An install or uninstall procedure did not complete successfully.
-* The installation package was faulty and contained
-   \"${CMAKE_CURRENT_LIST_FILE}\"
-but not all the files it references.
-")
-    endif()
-  endforeach()
-  unset(_IMPORT_CHECK_FILES_FOR_${target})
-endforeach()
-unset(_IMPORT_CHECK_TARGETS)
+2. Open ```android-ndk-r26-beta2/toolchains/llvm/prebuilt/linux-x86_64/manifest_8481493.xml``` and find string ```project path="toolchain/llvm-project"``` and check the revision.
+3. Download and compile llvm. Make sure to fix DLLVM_VERSION_PATCH to your ndk's Clang version.
+```
+// Directories are an example. Change it to suit your environment.
+$ git clone https://android.googlesource.com/toolchain/llvm-project
+$ cd llvm-project
+$ git checkout d9f89f4d16663d5012e5c09495f3b30ece3d2362
+$ cmake -S llvm -B Release -DCMAKE_BUILD_TYPE=RELEASE -DLLVM_ENABLE_PROJECTS="clang;lld" -DLLVM_VERSION_PATCH=2 
+$ cd Release
+$ make
+```
+4. Patch NDK's clang
+```
+$ cp /home/code/llvm-project/Release/bin/clang-17 /home/code/android-ndk-r26-beta2/toolchains/llvm/prebuilt/linux-x86_64/bin 
 ```
 
 ### Compile Pass Plugin
 ```sh
 $ git clone https://github.com/codetronik/CodeLabyrinth
 $ cd CodeLabyrinth/src
-$ cmake -B Release -DLLVM_DIR=/YOUR_CLANG_AOSP_PATH/lib64/cmake -DCOMPILER=/YOUR_CLANG_AOSP_PATH/bin/clang
+$ cmake -B Release -DLLVM_DIR=/home/code/llvm-project/Release/lib/cmake -DCOMPILER=/home/code/llvm-project/Release/bin/clang
+$ cd Release
+$ make -j16
 ```
