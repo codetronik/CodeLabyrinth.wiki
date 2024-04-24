@@ -14,7 +14,7 @@ $ cd llvm-project
 $ git checkout d9f89f4d16663d5012e5c09495f3b30ece3d2362
 $ cmake -S llvm -B Release -DCMAKE_BUILD_TYPE=RELEASE -DLLVM_ENABLE_PROJECTS="clang;lld" -DLLVM_VERSION_PATCH=2 
 $ cd Release
-$ make
+$ make -j16
 ```
 4. Patch NDK's clang
 ```
