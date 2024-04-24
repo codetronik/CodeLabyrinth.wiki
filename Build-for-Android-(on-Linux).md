@@ -9,7 +9,7 @@ I haven't applied to jni yet.
 ```sh
 // This is an example of using ndk-r25c.
 $ wget https://android.googlesource.com/platform/prebuilts/clang/host/linux-x86/+archive/refs/heads/ndk-r25-release/clang-r450784d1.tar.gz
-mkdir clang_aosp
+$ mkdir clang_aosp
 $ tar xvzf clang-r450784d1.tar.gz -C clang_aosp
 ```
 
