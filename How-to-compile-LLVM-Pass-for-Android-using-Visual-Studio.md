@@ -4,7 +4,7 @@ The reason is that Visual Studio sdk does not support Clang 16 or lower versions
 3. Change your system locale to English. (other than English, errors may occur during compilation.)
 4. Turn off the real-time inspection of anti-virus.
 5. Open ```x64 Native Tools Command Prompt for VS 2022```
-6. Open ```C:\Microsoft\AndroidNDK\android-ndk-r23c\toolchains\llvm/prebuilt\windows-x86_64\manifest_12470979.xml``` and find string ```project path="toolchain/llvm-project"``` and check the revision.
+6. Open ```C:\Program Files (x86)\Android\AndroidNDK\android-ndk-r23c\toolchains\llvm/prebuilt\windows-x86_64\manifest_12470979.xml``` and find string ```project path="toolchain/llvm-project"``` and check the revision.
 7. Download and compile llvm. Make sure to fix ```DLLVM_VERSION_PATCH``` to your ndk's Clang version.
 ```
 // Directories are an example. Change it to suit your environment.
@@ -26,5 +26,5 @@ xcopy /E f:\llvm-project\Release\lib d:\custom-llvm\lib\
 ```
 9. Patch NDK's Clang.exe
 ```sh
-copy /Y f:\llvm-project\Release\bin\clang.exe C:\Microsoft\AndroidNDK\android-ndk-r23c\toolchains\llvm\prebuilt\windows-x86_64\bin
+copy /Y f:\llvm-project\Release\bin\clang.exe "C:\Program Files (x86)\Android\AndroidNDK\android-ndk-r23c\toolchains\llvm\prebuilt\windows-x86_64\bin"
 ```
