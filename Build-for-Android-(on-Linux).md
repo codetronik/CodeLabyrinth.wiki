@@ -12,7 +12,7 @@ $ unzip android-ndk-r27c-linux.zip
 $ git clone https://android.googlesource.com/toolchain/llvm-project
 $ cd llvm-project
 $ git checkout d8003a456d14a3deb8054cdaa529ffbf02d9b262
-$ cmake -S llvm -B Release -DCMAKE_BUILD_TYPE=RELEASE -DLLVM_ENABLE_PROJECTS="clang;lld" -DLLVM_VERSION_PATCH=3 
+$ cmake -S llvm -B Release -DCMAKE_BUILD_TYPE=RELEASE -DLLVM_ENABLE_PROJECTS="clang;lld" -DLLVM_VERSION_PATCH=3 -DLLVM_PARALLEL_LINK_JOBS=1
 $ cd Release
 $ make -j16
 ```
