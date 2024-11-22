@@ -33,8 +33,8 @@ swift-driver
 # Failing to build in CI: rdar://78408440
 # swift-inspect
 swiftsyntax
-swift-testing
-swift-testing-macros
+#swift-testing
+#swift-testing-macros
 swiftformat
 playgroundsupport
 indexstore-db
