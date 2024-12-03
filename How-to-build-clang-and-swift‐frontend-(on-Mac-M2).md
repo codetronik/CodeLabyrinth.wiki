@@ -120,7 +120,7 @@ darwin-toolchain-require-use-os-runtime=0
 
 If LLVMConfig.cmake is created, never mind the build error.
 ```
-swift/utils/build-toolchain MyToolchain
+swift/utils/build-toolchain MyToolchain --sccache
 ```
 
 4. Download and install Toolchain package 6.0.2 from ```https://www.swift.org/install/macos/```
